@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!--RandomNumber.html-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Number Guessing Game</title>
+  <style>
+    /* Minimal CSS */
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+      background: #f9f9f9;
+    }
+    input, button {
+      padding: 0.5rem;
+      font-size: 1rem;
+      margin: 0.25rem;
+    }
+    #feedback {
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Guess the Number!</h1>
+  <p>I'm thinking of a number between 1 and 100.</p>
+  <input type="number" id="guess" placeholder="Enter your guess" min="1" max="100">
+  <button id="submit">Guess</button>
+  <p id="feedback"></p>
+
+  <script>
+    // Generate random target and attempts counter
+    //random generates from 0 to 1 float 
+    //for example: 0.1 * 100 = 10
+    const target = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    const guessInput = document.getElementById('guess');
+    const submitBtn = document.getElementById('submit');
+    const feedback = document.getElementById('feedback');
+
+    function checkGuess() {
+      const value = Number(guessInput.value);
+      attempts++;//++инкремента, --декремента
+
+      if (!value || value < 1 || value > 100) {
+        feedback.textContent = 'Please enter a number between 1 and 100.';
+      } else if (value < target) {
+        feedback.textContent = 'Too low. Try again.';
+      } else if (value > target) {
+        feedback.textContent = 'Too high. Try again.';
+      } else {
+        feedback.textContent = `Correct! You got it in ${attempts} attempt${attempts === 1 ? '' : 's'}.`;
+        submitBtn.disabled = true;
+        guessInput.disabled = true;
+      }
+    }
+
+    submitBtn.addEventListener('click', checkGuess);
+    /*guessInput.addEventListener('keydown', …)
+    Attaches an event listener to the <input> element stored in guessInput.
+    The 'keydown' event fires every time any key is pressed while that input is focused.
+    (e) => { … }
+    An arrow-function callback that receives the event object e.
+    This e contains information about the key press (among other things).
+    if (e.key === 'Enter')
+    Checks the key property of the event to see which physical key was pressed.
+    When the user hits Enter, e.key equals the string 'Enter'.
+    checkGuess()
+    If the pressed key was Enter, your code calls the same 
+    checkGuess() function that the submit button uses.
+    */
+    guessInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkGuess();
+    });
+  </script>
+</body>
+</html>
